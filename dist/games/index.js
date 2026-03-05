@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.CheckersGame = exports.AliasGame = exports.MafiaGame = exports.MonopolyGame = exports.BaseBoardGame = void 0;
+var BaseBoardGame_1 = require("./common/BaseBoardGame");
+Object.defineProperty(exports, "BaseBoardGame", { enumerable: true, get: function () { return BaseBoardGame_1.BaseBoardGame; } });
+var MonopolyGame_1 = require("./monopoly/MonopolyGame");
+Object.defineProperty(exports, "MonopolyGame", { enumerable: true, get: function () { return MonopolyGame_1.MonopolyGame; } });
+var MafiaGame_1 = require("./mafia/MafiaGame");
+Object.defineProperty(exports, "MafiaGame", { enumerable: true, get: function () { return MafiaGame_1.MafiaGame; } });
+var AliasGame_1 = require("./alias/AliasGame");
+Object.defineProperty(exports, "AliasGame", { enumerable: true, get: function () { return AliasGame_1.AliasGame; } });
+var CheckersGame_1 = require("./checkers/CheckersGame");
+Object.defineProperty(exports, "CheckersGame", { enumerable: true, get: function () { return CheckersGame_1.CheckersGame; } });
