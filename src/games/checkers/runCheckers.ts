@@ -31,11 +31,15 @@ export async function runCheckers(): Promise<void> {
       .join(", "),
   );
   console.log("Read the rules. Press Enter when ready (0 - menu):");
+
   const rulesReady = await question("");
+
   if (rulesReady === "0") return;
+
   players.forEach((p) => p.learnRules());
 
   const check = game.canStart(players);
+  
   if (!check.canStart) {
     console.log("Cannot start:", check.reason);
     return;

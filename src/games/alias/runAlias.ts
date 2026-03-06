@@ -4,6 +4,7 @@ import { question } from "../../utils/consoleInput";
 
 export async function runAlias(): Promise<void> {
   const game = new AliasGame();
+
   console.log("\nALIAS\n");
   console.log(
     "Rules: one explains words, the other guesses. First to 5 points wins.\n",
@@ -26,12 +27,16 @@ export async function runAlias(): Promise<void> {
     );
 
   const numStr = await question("Number of players (2-12, 0 - menu): ");
+
   if (numStr === "0") return;
+
   const numPlayers = parseInt(numStr, 10);
+
   if (isNaN(numPlayers) || numPlayers < 2 || numPlayers > 12) {
     console.log("Need 2-12 players.");
     return;
   }
+
   const players = Array.from(
     { length: numPlayers },
     (_, i) => new Player(`Player ${i + 1}`),
@@ -44,9 +49,13 @@ export async function runAlias(): Promise<void> {
       .map((c) => c.name)
       .join(", "),
   );
+
   console.log("Read the rules. Press Enter when ready (0 - menu):");
+
   const rulesReady = await question("");
+
   if (rulesReady === "0") return;
+  
   players.forEach((p) => p.learnRules());
 
   const check = game.canStart(players);
@@ -64,7 +73,7 @@ export async function runAlias(): Promise<void> {
     const guesser = players[round % numPlayers];
 
     console.log(
-      `--- Round ${round}: ${explainer.name} explains, ${guesser.name} guesses ---`,
+      `Round ${round}: ${explainer.name} explains, ${guesser.name} guesses`,
     );
     console.log("Take a card. Press Enter when done (0 - menu):");
 

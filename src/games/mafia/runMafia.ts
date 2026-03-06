@@ -35,12 +35,15 @@ export async function runMafia(): Promise<void> {
     );
 
   const numStr = await question("Number of players (4-12, 0 - menu): ");
+
   if (numStr === "0") return;
   const numPlayers = parseInt(numStr, 10);
+
   if (isNaN(numPlayers) || numPlayers < 4 || numPlayers > 12) {
     console.log("Need 4-12 players.");
     return;
   }
+
   const players = Array.from(
     { length: numPlayers },
     (_, i) => new Player(`Player ${i + 1}`),
@@ -53,8 +56,10 @@ export async function runMafia(): Promise<void> {
       .map((c) => c.name)
       .join(", "),
   );
+
   console.log("Read the rules. Press Enter when ready (0 - menu):");
   const rulesReady = await question("");
+
   if (rulesReady === "0") return;
   players.forEach((p) => p.learnRules());
 
@@ -68,7 +73,7 @@ export async function runMafia(): Promise<void> {
 
   while (!game.isGameOver()) {
     const alive = game.getAlivePlayers();
-    console.log("\n--- Alive players ---");
+    console.log("\nAlive players");
     alive.forEach((p, i) => console.log(`  ${i + 1}: ${p.name}`));
 
     if (game.getPhase() === "night") {

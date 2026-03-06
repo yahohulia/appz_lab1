@@ -68,7 +68,7 @@ export async function runMonopoly(): Promise<void> {
 
   while (!game.isGameOver()) {
     const current = game.getCurrentPlayer()!;
-    console.log(`\n--- Turn: ${current.name} ---`);
+    console.log(`\nTurn: ${current.name}`);
     console.log(
       `Position: ${game.getPosition(current)}, money: ${game.getMoney(current)}, properties: ${game.getProperties(current)}`,
     );

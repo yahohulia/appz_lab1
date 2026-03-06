@@ -6,7 +6,7 @@ const Player_1 = require("../../player/Player");
 const consoleInput_1 = require("../../utils/consoleInput");
 async function runMonopoly() {
     const game = new MonopolyGame_1.MonopolyGame();
-    console.log("\n=== MONOPOLY ===\n");
+    console.log("\nMONOPOLY\n");
     game.events
         .on("started", ({ players }) => console.log(`\nGame started! Players: ${players.map((p) => p.name).join(", ")}. Goal: buy 3 properties.\n`))
         .on("playerMoved", ({ player, roll, position, balance }) => console.log(`${player.name} rolled ${roll} -> cell ${position}, balance: ${balance}`))
